@@ -1,0 +1,22 @@
+name: Publish to Hugging Face Space
+on:
+  push:
+    branches: [main]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # Required so the job can request an OIDC token from GitHub
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Install the Hugging Face CLI
+        run: curl -LsSf https://hf.co/cli/install.sh | sh
+        
+      - name: Push Code to Space
+        env:
+          # Replace YOUR_HF_USERNAME and YOUR_SPACE_NAME with your actual details
+          HF_OIDC_RESOURCE: spaces/vrajkoladiya/VK_TG_bot
+        run: hf upload spaces/vrajkoladiya/VK_TG_bot . --commit-message "Automated publish from GitHub Actions"
